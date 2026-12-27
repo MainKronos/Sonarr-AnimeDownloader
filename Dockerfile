@@ -19,8 +19,11 @@ RUN pip3 install config --upgrade --no-cache-dir
 
 COPY src/requirements.txt /tmp/
 
-RUN pip3 install --no-cache-dir --upgrade pip setuptools wheel
-RUN pip3 install --no-cache-dir -r /tmp/requirements.txt
+# Fix ARMv7: installa prima dipendenze critiche, poi uvicorn senza standard
+RUN pip3 install --no-cache-dir --only-binary=all \
+        httptools uvloop watchfiles uvicorn || \
+    pip3 install --no-cache-dir uvicorn && \
+    pip3 install --no-cache-dir -r /tmp/requirements.txt
 
 RUN mkdir /downloads && \
 	mkdir /src
