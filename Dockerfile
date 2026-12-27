@@ -2,9 +2,6 @@ FROM python:3.13-alpine
 
 LABEL maintainer="MainKronos"
 
-ARG TARGETPLATFORM
-ARG BUILDPLATFORM
-
 RUN apk update && \
 	apk upgrade && \
 	apk add --no-cache curl ffmpeg rtmpdump tzdata build-base musl-locales musl-locales-lang shadow && \
@@ -19,11 +16,10 @@ RUN pip3 install config --upgrade --no-cache-dir
 
 COPY src/requirements.txt /tmp/
 
-# Fix ARMv7: installa prima dipendenze critiche, poi uvicorn senza standard
-RUN pip3 install --no-cache-dir --only-binary=all \
-        httptools uvloop watchfiles uvicorn || \
-    pip3 install --no-cache-dir uvicorn && \
-    pip3 install --no-cache-dir -r /tmp/requirements.txt
+# Dipendenze base senza extra ARMv7 problematici
+RUN pip3 install --no-cache-dir --only-binary=all uvicorn httptools uvloop
+
+RUN pip3 install --no-cache-dir -r /tmp/requirements.txt
 
 RUN mkdir /downloads && \
 	mkdir /src
