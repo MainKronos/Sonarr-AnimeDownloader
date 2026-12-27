@@ -4,7 +4,7 @@ LABEL maintainer="MainKronos"
 
 RUN apk update && \
 	apk upgrade && \
-	apk add --no-cache curl ffmpeg rtmpdump tzdata build-base musl-locales musl-locales-lang shadow && \
+	apk add --no-cache curl ffmpeg rtmpdump tzdata build-base musl-locales musl-locales-lang shadow linux-headers && \
 	rm -rf /var/cache/apk/*
 
 RUN addgroup --gid 1000 dockeruser && \

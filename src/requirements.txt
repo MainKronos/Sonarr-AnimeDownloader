@@ -1,6 +1,6 @@
 animeworld>=1.6.7
 fastapi==0.103.2
-uvicorn[standard]==0.34.0
+uvicorn
 httpx==0.28.1
 apiflask
 tenacity==9.0.0
