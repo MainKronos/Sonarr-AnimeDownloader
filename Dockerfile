@@ -19,6 +19,7 @@ RUN pip3 install config --upgrade --no-cache-dir
 
 COPY src/requirements.txt /tmp/
 
+RUN pip3 install --no-cache-dir --upgrade pip setuptools wheel
 RUN pip3 install --no-cache-dir -r /tmp/requirements.txt
 
 RUN mkdir /downloads && \
